@@ -10,10 +10,12 @@ import org.springframework.stereotype.Service;
 
 import com.erasmProject.dto.EmployeeDTO;
 import com.erasmProject.entity.Employee;
+import com.erasmProject.entity.User;
 import com.erasmProject.exception.ResourceNotFoundException;
 import com.erasmProject.mapper.EmployeeMapper;
 import com.erasmProject.mapper.UserMapper;
 import com.erasmProject.repository.EmployeeRepository;
+import com.erasmProject.repository.UserRepository;
 import com.erasmProject.service.EmployeeService;
 
 @Service
@@ -28,16 +30,35 @@ public class EmployeeServiceImpl implements EmployeeService{
 
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private UserRepository userRepository;
 
-	@Override
-	public EmployeeDTO saveEmployee(EmployeeDTO employeeDTO) {
-		logger.info("Creating new employee: {}", employeeDTO.getName());
-	    Employee employee = employeeMapper.toEntity(employeeDTO);
-	    Employee savedEmployee = employeeRepository.save(employee);
-	    logger.info("Employee created successfully.");
-	    return employeeMapper.toDTO(savedEmployee);
+    @Override
+    public EmployeeDTO saveEmployee(EmployeeDTO employeeDTO) {
 
-	}
+        logger.info("Creating new employee: {}", employeeDTO.getName());
+
+        Employee employee = new Employee();
+
+        employee.setName(employeeDTO.getName());
+        employee.setAddress(employeeDTO.getAddress());
+        employee.setPhoneNumber(employeeDTO.getPhoneNumber());
+        employee.setExperience(employeeDTO.getExperience());
+        employee.setJoiningDate(employeeDTO.getJoiningDate());
+        employee.setEducation(employeeDTO.getEducation());
+
+        User user = userRepository.findById(employeeDTO.getUser().getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        employee.setUser(user);
+
+        Employee savedEmployee = employeeRepository.save(employee);
+
+        logger.info("Employee created successfully.");
+
+        return employeeMapper.toDTO(savedEmployee);
+    }
+	
 
 	@Override
 	public EmployeeDTO updateEmployee(Integer employeeId, EmployeeDTO employeeDTO) {
@@ -50,7 +71,10 @@ public class EmployeeServiceImpl implements EmployeeService{
 	    employee.setExperience(employeeDTO.getExperience());
 	    employee.setJoiningDate(employeeDTO.getJoiningDate());
 	    employee.setEducation(employeeDTO.getEducation());
-	    employee.setUser(userMapper.toEntity(employeeDTO.getUser()));
+	    User user = userRepository.findById(employeeDTO.getUser().getUserId())
+	            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+	    employee.setUser(user);
 	    Employee updatedEmployee = employeeRepository.save(employee);
 	    logger.info("Employee updated successfully.");
 	    return employeeMapper.toDTO(updatedEmployee);

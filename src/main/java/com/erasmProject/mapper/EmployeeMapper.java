@@ -1,12 +1,15 @@
 package com.erasmProject.mapper;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.erasmProject.dto.EmployeeDTO;
 import com.erasmProject.entity.Employee;
 @Component
 public class EmployeeMapper {
-	private UserMapper userMapper = new UserMapper();
+
+    @Autowired
+    private UserMapper userMapper;
 	public EmployeeDTO toDTO(Employee employee) {
 	    EmployeeDTO employeeDTO = new EmployeeDTO();
 

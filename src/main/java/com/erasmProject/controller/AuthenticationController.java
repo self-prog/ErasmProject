@@ -38,5 +38,9 @@ public class AuthenticationController {
 
         return new LoginResponse(token);
     }
+    @PostMapping("/logout")
+    public String logout() {
+        return "Logged out successfully";
+    }
 
 }

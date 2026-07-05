@@ -42,21 +42,30 @@ public class SecurityConfig {
 	         .authenticationProvider(authenticationProvider())
 	         .addFilterBefore(jwtFilter,
 	        	        UsernamePasswordAuthenticationFilter.class)
-	         .authorizeHttpRequests(auth -> auth
+         .authorizeHttpRequests(auth -> auth
 	        	        .requestMatchers("/auth/**").permitAll()
 	        	        .requestMatchers("/roles/add").permitAll()
 	        	        .requestMatchers("/roles/all").permitAll()
-	        	        .requestMatchers("/users/add").permitAll()
+	        	        .requestMatchers("/roles/details/**").permitAll()
+	                .requestMatchers("/users/add").permitAll()
 	        	        .requestMatchers("/users/details/**").permitAll()
 	        	        .requestMatchers("/users/all").permitAll()
-	        	        .anyRequest().authenticated());
+	        	        .requestMatchers("/certifications/**").permitAll()
+	        	        .requestMatchers("/projects/**").permitAll()
+	        	        .requestMatchers("/employee-skills/**").permitAll()
+	        	        .requestMatchers("/allocations/**").permitAll()
+	        	        .requestMatchers("/auditlogs/**").permitAll()
+	        	        .requestMatchers("/employees/**").permitAll()
+	        	        .requestMatchers("/resource-requests/**").permitAll()
+	        	        
+	        	       .anyRequest().authenticated());
 
-//	         .authorizeHttpRequests(auth -> auth
-//	                 .requestMatchers("/auth/**").permitAll()
-//	                 .requestMatchers("/roles/**").hasRole("ADMIN")
-//	                 .requestMatchers("/projects/**").hasAnyRole("ADMIN", "DELIVERY_MANAGER")
-//	                 .requestMatchers("/employees/**").authenticated()
-//	                 .anyRequest().authenticated());
+//         .authorizeHttpRequests(auth -> auth
+	//                 .requestMatchers("/auth/**").permitAll()
+	  //               .requestMatchers("/roles/**").hasRole("ADMIN")
+	    //             .requestMatchers("/projects/**").hasAnyRole("ADMIN", "DELIVERY_MANAGER")
+          //       .requestMatchers("/employees/**").authenticated()
+	        //         .anyRequest().authenticated());
 
 	     return http.build();
 	    }
